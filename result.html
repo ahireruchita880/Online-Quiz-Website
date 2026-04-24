@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+<img src="logo.png" width="80">
+
+<h2>Quiz Result</h2>
+
+<div class="result-box">
+
+<p><b>College Name:</b> S.N.J.B. K.B.J. COE Chandwad</p>
+<p><b>Subject:</b> Web Technology</p>
+<p id="name"></p>
+<p id="marks"></p>
+<p id="percentage"></p>
+<p id="status"></p>
+
+</div>
+
+<br>
+
+<button onclick="downloadPDF()">Download Result</button>
+<br><br>
+<a href="index.html">Go Home</a>
+
+</div>
+
+<script>
+let score = localStorage.getItem("score");
+let total = 10;
+let percentage = (score / total) * 100;
+let name = localStorage.getItem("studentName");
+
+document.getElementById("name").innerHTML = "<b>Student Name:</b> " + name;
+
+document.getElementById("marks").innerHTML = 
+"<b>Marks:</b> " + score + " / " + total;
+
+document.getElementById("percentage").innerHTML = 
+"<b>Percentage:</b> " + percentage + "%";
+
+if(percentage >= 50){
+    document.getElementById("status").innerHTML = "<b>Status:</b> PASS ✅";
+} else {
+    document.getElementById("status").innerHTML = "<b>Status:</b> FAIL ❌";
+}
+
+// PDF Download
+function downloadPDF() {
+    window.print();
+}
+</script>
+
+</body>
+</html>

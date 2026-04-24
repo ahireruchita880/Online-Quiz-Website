@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-box">
+    <h2>Login to Start Quiz</h2>
+
+    <input type="text" id="username" placeholder="Enter Username"><br>
+    <input type="password" id="password" placeholder="Enter Password"><br>
+
+    <p class="error" id="error"></p>
+
+    <button onclick="login()">Login</button>
+</div>
+
+<script>
+function login() {
+    let user = document.getElementById("username").value;
+    let pass = document.getElementById("password").value;
+
+    // LOGIN CHECK
+    if(user === "admin" && pass === "1234"){
+        localStorage.setItem("user", user);
+        localStorage.setItem("studentName", user); // store name
+        window.location.href = "quiz.html";
+    } 
+    else {
+        document.getElementById("error").innerText = "Invalid Username or Password!";
+    }
+}
+</script>
+
+</body>
+</html>
